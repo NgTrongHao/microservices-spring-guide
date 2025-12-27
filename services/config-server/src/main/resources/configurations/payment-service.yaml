@@ -1,0 +1,19 @@
+spring:
+  data:
+    mongodb:
+      host: localhost
+      port: 27018
+      username: payment_mongo_user
+      password: payment_mongo_password
+      database: payment_mongo_database
+      authentication-database: admin
+      uri: mongodb://payment_mongo_user:payment_mongo_password@localhost:27018/payment_mongo_database?authSource=admin
+  kafka:
+    producer:
+      bootstrap-servers: localhost:9092
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.type.mapping: paymentCreatedMessage:ngtronghao.spring_micro_ecommerce_app.paymentservice.kafka.message.PaymentCreatedMessage
+server:
+  port: 8084

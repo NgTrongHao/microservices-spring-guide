@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5434/order_database
+    username: order_user
+    password: order_password
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  kafka:
+    producer:
+      bootstrap-servers: localhost:9092
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.type.mapping: orderCreatedMessage:ngtronghao.spring_micro_ecommerce_app.orderservice.queue.message.OrderCreatedMessage
+
+server:
+  port: 8083
+application:
+  config:
+    user-service-url: http://localhost:8222/api/users
+    product-service-url: http://localhost:8222/api/products
+    payment-service-url: http://localhost:8222/api/payments

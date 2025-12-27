@@ -1,0 +1,91 @@
+### Build ###
+/target/
+/build/
+/out/
+/dist/
+
+### Maven ###
+.mvn/wrapper/maven-wrapper.jar
+**/target/
+!**/src/main/**/target/
+!**/src/test/**/target/
+.settings.xml
+
+### Gradle ###
+.gradle/
+/**/build/
+gradle-app.setting
+gradle-app.properties
+
+### Logs ###
+*.log
+logs/
+**/logs/
+*.out
+
+### OS ###
+.DS_Store
+Thumbs.db
+
+### IDE: IntelliJ IDEA ###
+.idea/
+*.iml
+*.iws
+*.ipr
+
+### IDE: Eclipse ###
+.project
+.classpath
+.settings/
+bin/
+
+### IDE: VS Code ###
+.vscode/
+
+### Java ###
+*.class
+*.jar
+*.war
+*.ear
+*.javadoc
+
+### Temporary files ###
+*.tmp
+*.temp
+*.swp
+*.swo
+
+### Docker ###
+/docker-compose.override.yml
+**/docker/tmp/
+**/.docker/
+
+### Kubernetes ###
+**/k8s/generated/
+**/helm/**/charts/
+
+### Environment files ###
+*.env
+.env*
+**/.env.local
+
+### Misc ###
+node_modules/
+*.pid
+*.seed
+*.lock
+
+### Data Volumes ###
+**/.data/
+**/.db_data/
+**/.mysql_data/
+**/.postgres_data/
+**/.mongo_data/
+**/.redis_data/
+**/.cassandra_data/
+**/.elasticsearch_data/
+**/.rabbitmq_data/
+**/.kafka_data/
+**/.zookeeper_data/
+**/.minio_data/
+**/.vault_data/

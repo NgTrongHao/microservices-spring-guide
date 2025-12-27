@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 0; }
+        .container { max-width: 600px; margin: 20px auto; background-color: #ffffff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .header { background-color: #28a745; color: #ffffff; padding: 10px; text-align: center; border-radius: 8px 8px 0 0; }
+        .content { padding: 20px; color: #333333; line-height: 1.6; }
+        .footer { text-align: center; font-size: 12px; color: #777777; margin-top: 20px; }
+        .info-box { background-color: #f9f9f9; padding: 15px; border-left: 4px solid #28a745; margin: 20px 0; }
+        .amount { font-weight: bold; font-size: 1.2em; color: #28a745; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Payment Confirmation</h1>
+    </div>
+    <div class="content">
+        <p>Hello <span th:text="${customerFirstName}">John</span> <span th:text="${customerLastName}">Doe</span>,</p>
+
+        <p>Thank you for shopping with us! We are pleased to confirm that your payment was successful.</p>
+
+        <div class="info-box">
+            <p><strong>Order Reference:</strong> <span th:text="${orderReference}">ORD-12345</span></p>
+            <p><strong>Total Amount:</strong> <span class="amount" th:text="${totalAmount}">$100.00</span></p>
+        </div>
+
+        <p>We are processing your order now and will notify you once it ships.</p>
+    </div>
+    <div class="footer">
+        <p>&copy; 2024 Spring Micro Ecommerce. All rights reserved.</p>
+    </div>
+</div>
+</body>
+</html>

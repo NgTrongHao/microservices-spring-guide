@@ -1,0 +1,153 @@
+services:
+  customer-db:
+    container_name: ms_customer_db
+    image: postgres:18-alpine3.22
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: customer_user
+      POSTGRES_PASSWORD: customer_password
+      POSTGRES_DB: customer_database
+    ports:
+      - "5433:5432"
+    volumes:
+      - .postgres_data/customer_data:/var/lib/postgresql/data
+    networks:
+      - default
+
+  product-db:
+    container_name: ms_product_db
+    image: postgres:18-alpine3.22
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: product_user
+      POSTGRES_PASSWORD: product_password
+      POSTGRES_DB: product_database
+    ports:
+      - "5435:5432"
+    volumes:
+      - .postgres_data/product_data:/var/lib/postgresql/data
+    networks:
+      - default
+
+  order-db:
+    container_name: ms_order_db
+    image: postgres:18-alpine3.22
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: order_user
+      POSTGRES_PASSWORD: order_password
+      POSTGRES_DB: order_database
+    ports:
+      - "5434:5432"
+    volumes:
+      - .postgres_data/order_data:/var/lib/postgresql/data
+    networks:
+      - default
+
+  payment-db:
+    container_name: ms_payment_db
+    image: mongo:8.2-noble
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: payment_mongo_user
+      MONGO_INITDB_ROOT_PASSWORD: payment_mongo_password
+      MONGO_INITDB_DATABASE: payment_mongo_database
+    ports:
+      - "27018:27017"
+    volumes:
+      - .mongo_data/payment_data:/data/db
+    networks:
+      - default
+
+  notification-db:
+    container_name: ms_notification_db
+    image: mongo:8.2-noble
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: notification_mongo_user
+      MONGO_INITDB_ROOT_PASSWORD: notification_mongo_password
+      MONGO_INITDB_DATABASE: notification_mongo_database
+    ports:
+      - "27019:27017"
+    volumes:
+      - .mongo_data/notification_data:/data/db
+    networks:
+      - default
+
+  mail-dev:
+    container_name: ms_maildev
+    image: maildev/maildev:2.0.5
+    restart: unless-stopped
+    ports:
+      - "1080:1080"
+      - "1025:1025"
+    networks:
+      - default
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.6.1
+    container_name: zookeeper
+    environment:
+      ZOOKEEPER_SERVER_ID: 1
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "22181:2181"
+
+  kafka:
+    image: confluentinc/cp-kafka:7.6.1
+    container_name: ms_kafka
+    ports:
+      - "9092:9092"
+    depends_on:
+      - zookeeper
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://ms_kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:29092,PLAINTEXT_HOST://0.0.0.0:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: kafka-ui
+    ports:
+      - "8080:8080"
+    depends_on:
+      - kafka
+    environment:
+      - KAFKA_CLUSTERS_0_NAME=Local-KRaft
+      - KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS=kafka:9092
+      - DYNAMIC_CONFIG_ENABLED=true
+
+  zipkin:
+    image: openzipkin/zipkin:2.23
+    container_name: ms_zipkin
+    ports:
+      - "9411:9411"
+    networks:
+      - default
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:24.0.2
+    container_name: ms_keycloak
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    command: start-dev
+    ports:
+      - "9098:8080"
+    networks:
+      - default
+
+networks:
+  default:
+    name: ms_network
+    driver: bridge
+
+volumes:
+  postgres_data:
+  mongo_data:
